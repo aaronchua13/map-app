@@ -1,73 +1,69 @@
-# React + TypeScript + Vite
+# Map Explorer - Pinned Locations
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive map application built with React, Vite, and TypeScript. This app allows users to manage and save their favorite locations with automatic address resolution and persistent storage.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Interactive Map**: Full-screen map powered by `react-leaflet` and OpenStreetMap.
+- **Location Management**:
+  - **Add Mode**: Click anywhere on the map to drop a pin.
+  - **Automatic Geocoding**: Uses Nominatim API to resolve coordinates into human-readable addresses.
+  - **Edit & Delete**: Update location names and descriptions or remove pins entirely.
+- **Smart Navigation**: Smooth `flyTo` transitions when selecting locations from the list.
+- **Responsive Design**:
+  - **Desktop**: Floating panels with a sleek, modern UI.
+  - **Mobile**: Bottom-sheet style list (similar to Google Maps) with optimized compact views.
+- **Persistence**: All pinned locations are saved to `localStorage`, so your data stays with you across sessions.
+- **Production Ready**: Optimized build with modular component architecture and clean code.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: [React 19](https://reactjs.org/)
+- **Build Tool**: [Vite 6](https://vitejs.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Map Library**: [Leaflet](https://leafletjs.com/) & [React-Leaflet](https://react-leaflet.js.org/)
+- **Icons**: [Lucide React](https://lucide.dev/) (SVG-based)
+- **Geocoding**: [Nominatim (OpenStreetMap)](https://nominatim.org/)
 
-## Expanding the ESLint configuration
+## 📦 Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js (v18 or higher)
+- npm or yarn
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Clone the repository:
+   ```bash
+   git clone git@github.com:aaronchua13/map-app.git
+   cd map-app
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+4. Build for production:
+   ```bash
+   npm run build
+   ```
+
+## 📂 Project Structure
+
+- `src/components/ui/`: Reusable UI components (Buttons, Inputs, Modals, etc.).
+- `src/components/layout/`: Responsive layout components (Sidebar, BottomSheet, Controls).
+- `src/hooks/`: Custom hooks for state and logic (`usePins`).
+- `src/utils/`: Utility functions for API calls and geocoding.
+- `src/types.ts`: Shared TypeScript interfaces.
+
+## 📄 License
+
+This project is open-source and available under the MIT License.
